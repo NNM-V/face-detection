@@ -3,6 +3,7 @@
 <!-- Shields -->
 <p style="display: inline">
 	<img alt="Static Badge" src="https://img.shields.io/badge/python-blue">
+	<img alt="Static Badge" src="https://img.shields.io/badge/tkinter-green">
 </p>
 
 # Face Recognition List Application
