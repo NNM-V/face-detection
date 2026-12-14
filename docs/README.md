@@ -13,7 +13,7 @@ GUI face detection application with python and tkinter.
 - ScreenShots
 - Environment
 - Directory
-- How to Build
+- Installation
 - How to Use
 
 ## About the Project
@@ -42,7 +42,7 @@ setuptools            65.5.0
 ├── requirements.txt
 ```
 
-## Installation (Linux/Mac)
+## Installation
 1.Install Python.
 
 2.Clone the repository to your local environment.
@@ -54,7 +54,7 @@ git clone https://github.com/NNM-V/face_detection.git
 
 5.pip install required library with command below:
 ```bash
-pip install -r requirements.txt
+pip install -r docs/requirements.txt
 ```
 
 6.Run program with command below:
