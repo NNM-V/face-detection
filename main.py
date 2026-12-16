@@ -12,12 +12,12 @@ Smile = "haarcascade_smile.xml"
 
 class FaceRecognition:
     def __init__(self, root):
-        print('cv:' + cv.__version__)
+        #print('cv:' + cv.__version__)
         self.root = root
         self.root.title('face recognition')
         self.root.geometry('1200x900')
         # Initialize capture setting
-        self.cam_on = False
+        self.ret = False
         self.cap = None
         self.detect = None
         # Set cascade file
@@ -93,22 +93,18 @@ class FaceRecognition:
         self.detect = mode
 
     def set_capture(self):
-        # Set camera on as true
-        self.cam_on = True
         # Start video capture
-        self.cap = cv.VideoCapture(1)
-        if not self.cap.isOpened():
+        self.cap = cv.VideoCapture(0)
+        if self.cap.isOpened():
+            self.ret = True
+            self.start_capture()
+        elif not self.cap.isOpened():
             print("Cannot open camera")
-            exit()
-        self.start_capture()
+            return
 
     def start_capture(self):
-        if self.cam_on:
-            ret, frame = self.cap.read()
-            if not ret:
-                print('cant recive frame')
-                return
-
+        self.ret, frame = self.cap.read()
+        if self.ret:
             width = self.video_frame.winfo_width()
             height = self.video_frame.winfo_height()
             frame = cv.resize(frame, (width, height))
@@ -132,10 +128,13 @@ class FaceRecognition:
             self.photo = ImageTk.PhotoImage(image=Image.fromarray(img))
             self.videolabel.configure(image=self.photo)
             self.videolabel.after(10, self.start_capture)
+        elif not self.ret:
+            self.close_camera()
+            return
 
     def set_facedetect(self, frame, cascade):
         if cascade.empty():
-            print("Can not read cascade")
+            close_camera(self.ret)
             return frame
 
         gray = cv.cvtColor(frame, cv.COLOR_BGR2GRAY)
@@ -188,9 +187,7 @@ class FaceRecognition:
         return frame
 
     def close_camera(self):
-        if self.cap:
-            self.cap.release()
-        self.cam_on = False
+        self.cap.release()
         self.detect = None
         self.videolabel.config(image='')
 
