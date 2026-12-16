@@ -3,6 +3,7 @@ import numpy as np
 import cv2 as cv 
 from PIL import Image, ImageTk
 
+# Read cascade file
 Cascade_file = "/opt/anaconda3/lib/python3.13/site-packages/cv2/data/"
 Face = "haarcascade_frontalface_default.xml"
 Side = "haarcascade_profileface.xml"
@@ -15,52 +16,62 @@ class FaceRecognition:
         self.root = root
         self.root.title('face recognition')
         self.root.geometry('1200x900')
+        # Initialize capture setting
         self.cam_on = False
         self.cap = None
         self.detect = None
+        # Set cascade file
         self.face_cascade = cv.CascadeClassifier(Cascade_file+Face)
         self.faceside_cascade = cv.CascadeClassifier(Cascade_file+Side)
         self.eyes_cascade = cv.CascadeClassifier(Cascade_file+Eyes)
         self.smile_cascade = cv.CascadeClassifier(Cascade_file+Smile)
+        # Create widget
         self.create_widgets()
         self.root.protocol('WM_DELETE_WINDOW', self.close_window)
 
     def create_widgets(self):
         main_frame = tk.Frame(self.root)
         main_frame.pack(expand = True)
-        
+        # Set camera area widget
         self.video_frame = tk.Frame(main_frame, relief='groove', bd=5, width=800, height=600)
         self.video_frame.pack(side='left',padx=10, pady=70)
         self.video_frame.pack_propagate(False)
         self.videolabel = tk.Label(self.video_frame)
         self.videolabel.pack()
+        # Set start button and start video capture if pressed
         start_button = tk.Button(self.video_frame, text='start camera', width=10, command=self.set_capture)
         start_button.pack(padx=20,pady=80,expand=True)
-
+        # Set command area widget
         command_frame = tk.Frame(main_frame, relief='groove', bd=5, width=270, height=600)
         command_frame.pack(side='left', padx=5, pady=70, fill='y', expand=True)
         command_frame.pack_propagate(False)
-        
         cvbutton_frame = tk.Frame(command_frame, relief='groove', bd=5, width=270, height=300)
         cvbutton_frame.pack(side='top', pady=5)
-        cvbutton_frame.pack_propagate(False) 
+        cvbutton_frame.pack_propagate(False)
+        # Set face button and set detect mode as "face" if pressed
         face_button = tk.Button(cvbutton_frame, text='Face', width=9, height=7,command=lambda: self.set_detectmode('face'))
         face_button.grid(column=0,row=0, padx=1, pady=5)
+        # Set face button and set detect mode as "face side" if pressed
         face_sidebutton =  tk.Button(cvbutton_frame, text='Face(side)', width=9, height=7,command=lambda: self.set_detectmode('face_side'))
         face_sidebutton.grid(column=1,row=0, padx=1, pady=5)
+        # Set face button and set detect mode as "eyes" if pressed
         eyes_button = tk.Button(cvbutton_frame, text='Eyes', width=9, height=7, command=lambda: self.set_detectmode('eyes'))
         eyes_button.grid(column=0,row=1, padx=1, pady=5)
+        # Set face button and set detect mode as "smile" if pressed
         smile = tk.Button(cvbutton_frame, text='Smile', width=9, height=7, command=lambda: self.set_detectmode('smile'))
         smile.grid(column=1,row=1, padx=1, pady=5)
-
+        # Set stop button and close camera if pressed
         stop_button = tk.Button(command_frame, text='close camera', width=10, command=self.close_camera)
         stop_button.pack(side='top', pady=5)
 
     def set_detectmode(self,mode):
+        # Set detect mode
         self.detect = mode
         
     def set_capture(self):
+        # Set camera on as true
         self.cam_on=True
+        # Start video capture
         self.cap = cv.VideoCapture(1)
         if not self.cap.isOpened():
             print("Cannot open camera")
