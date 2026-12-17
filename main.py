@@ -12,7 +12,7 @@ Smile = "haarcascade_smile.xml"
 
 class FaceRecognition:
     def __init__(self, root):
-        #print('cv:' + cv.__version__)
+        # print('cv:' + cv.__version__)
         self.root = root
         self.root.title('face recognition')
         self.root.geometry('1200x900')
@@ -141,7 +141,7 @@ class FaceRecognition:
 
     def set_facedetect(self, frame, cascade):
         if cascade.empty():
-            close_camera()
+            self.close_camera()
             return frame
 
         # Convert video to glayscale
